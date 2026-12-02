@@ -16,7 +16,7 @@ Free to download and use. Windows 10 and 11, 64-bit.
 To check that the download is genuine, compare its SHA-256 with the `.sha256` file beside it. In PowerShell:
 
 ```powershell
-Get-FileHash .\I-Simpa-Cherry-1.1.1-d83de89-win64-setup.exe
+Get-FileHash .\I-Simpa-Cherry-1.2.0-4dd6061-win64-setup.exe
 ```
 
 Download only from this page. A copy from anywhere else may have been changed.

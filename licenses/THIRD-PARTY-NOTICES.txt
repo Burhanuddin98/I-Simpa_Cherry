@@ -27,6 +27,10 @@ SPPS on the GPU (spps-gpu.exe)
   Licence: GPL-3.0-only
   This repository's port of SPPS (solvers/spps-gpu). It includes TinyXML-2 10.0.0 (zlib licence, solvers/spps-gpu/third_party/tinyxml2/LICENSE.txt, printed below); see solvers/spps-gpu/THIRD-PARTY.md.
 
+FDTD on the GPU (fdtd-gpu.exe), the three-solver engine's low band
+  Licence: MIT
+  PFFDTD's CUDA engine, Copyright (c) 2021 Brian Hamilton (https://github.com/bsxfun/pffdtd), altered: its inputs and output read and written as simbin files instead of HDF5, and a GPU voxeliser added (solvers/fdtd-gpu). Its licence, solvers/fdtd-gpu/LICENSE-PFFDTD, is printed below.
+
 Microsoft Visual C++ runtime (solvers\msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll, vcomp140.dll)
   Licence: Microsoft Software License Terms for Visual Studio 2022, Distributable Code
   Copyright (c) Microsoft Corporation. Redistributed unmodified beside the solvers that link it, from Visual Studio's VC\Redist folder, whose redist.txt lists these files as distributable (decision 85; tools/devtools/payload.ps1).
@@ -47,7 +51,7 @@ Example rooms: Elmia hall, Industrial hall and I-Simpa's tutorial projects (exam
   Licence: GPL-3.0
   From upstream I-Simpa's tutorial projects (src/isimpa/resources/doc/tutorial). Shipped as separate files beside app.exe, not inside it; app/src-tauri/examples/ATTRIBUTION.md.
 
-Example rooms: BRAS CR1, CR2, CR3, CR4 (examples\)
+Example rooms: BRAS CR1, CR2, CR3, CR4, and CR3 and CR4 with chair rows (examples\)
   Licence: CC-BY-SA-4.0
   Derived from the Benchmark for Room Acoustical Simulation (BRAS), L. Aspoeck, M. Vorlaender, F. Brinkmann, D. Ackermann, S. Weinzierl (RWTH Aachen University, TU Berlin). https://creativecommons.org/licenses/by-sa/4.0/ . Shipped as separate files beside app.exe, not inside it; app/src-tauri/examples/ATTRIBUTION.md.
 
@@ -58,6 +62,10 @@ I-Simpa's reference materials and spectra (data\appconst.json)
 BRAS material library: 25 random-incidence materials of CR1-CR4 and the tiles (data\bras-materials.json)
   Licence: CC-BY-SA-4.0
   Adapted from the Benchmark for Room Acoustical Simulation (BRAS), version 3: L. Aspoeck, F. Brinkmann, D. Ackermann, S. Weinzierl, and M. Vorlaender, "BRAS - Benchmark for Room Acoustical Simulation," DOI: 10.14279/depositonce-6726.3, Apr. 2020 (RWTH Aachen University, TU Berlin). https://creativecommons.org/licenses/by-sa/4.0/ . Absorption and scattering per third-octave band, 50 Hz to 20 kHz, from BRAS's _csv/initial_estimates (tools/data/bras_materials.py). Shipped as a separate file beside app.exe and read at run time; crates/simpa-core/data/ATTRIBUTION.md.
+
+PTB material library: 2,547 random-incidence materials (data\ptb-materials.json)
+  Licence: Free use (PTB: "can be downloaded and used as you like")
+  The room acoustics absorption coefficient database of the Physikalisch-Technische Bundesanstalt (PTB), Braunschweig, compiled by its working group 1.63, room acoustics: https://www.ptb.de/cms/ptb/fachabteilungen/abt1/fb-16/ag-163/absorption-coefficient-database.html . Absorption per third-octave band, 63 Hz to 8 kHz, from abstab_wf.xls (tools/data/ptb_materials.py). The values come from the sources PTB cites, each kept with its material: among them C. M. Harris, H. Lenz (Ruhr-Universitaet Bochum), RAMSETE, D. and C. Davis, J. Meyer, B.-I. Dalenbaeck (CATT-Acoustic) and manufacturers' data sheets. PTB: "All data specifications were adopted from manufacturer records or transferred from the internet. The PTB does not guarantee the correctness of the data." Shipped as a separate file beside app.exe and read at run time; crates/simpa-core/data/ATTRIBUTION.md.
 
 Dry clip for Listen: speech (the claps, melody and groove beside it are the app's own, free to use with it)
   Licence: Public domain (LibriVox)
@@ -332,7 +340,7 @@ three-mesh-bvh 0.9.15  [MIT]  git+https://github.com/gkjohnson/three-mesh-bvh.gi
 uplot 1.6.32  [MIT]  git+https://github.com/leeoniya/uPlot.git
 
 
-4. Licence texts (145 distinct), each with the packages that ship it
+4. Licence texts (146 distinct), each with the packages that ship it
 ------------------------------------------------------------
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -6947,6 +6955,31 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Shipped by: PFFDTD (fdtd-gpu.exe)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+MIT License
+
+Copyright (c) 2021 bsxfun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Shipped by: phf 0.13.1 (LICENSE); phf_generator 0.13.1 (LICENSE); phf_macros 0.13.1 (LICENSE); phf_shared 0.13.1 (LICENSE)
