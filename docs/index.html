@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>I-Simpa Cherry: free room-acoustics simulation for Windows</title>
-<meta name="description" content="I-Simpa Cherry is free room-acoustics simulation software for Windows: I-Simpa's SPPS particle tracing and TCR solvers behind a new interface, SPPS on NVIDIA GPUs, ISO 3382-1 parameters (T30, EDT, C80, D50, STI) and sound maps. Download version 1.2.0.">
+<meta name="description" content="I-Simpa Cherry is free room-acoustics simulation software for Windows: I-Simpa's SPPS particle tracing and TCR solvers behind a new interface, SPPS on NVIDIA GPUs, ISO 3382-1 parameters (T30, EDT, C80, D50, STI) and sound maps. Download version 1.3.0.">
 <meta name="keywords" content="I-Simpa Cherry, I-Simpa, room acoustics simulation, acoustic simulation software, SPPS, sound particle tracing, reverberation time, ISO 3382, free acoustics software, GPU acoustics">
 <meta name="author" content="Burhan Sakar, Dockyard Acoustics">
 <meta name="robots" content="index, follow">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="I-Simpa Cherry">
 <meta property="og:title" content="I-Simpa Cherry: free room-acoustics simulation for Windows">
-<meta property="og:description" content="I-Simpa's room-acoustics solvers with a new interface, on the CPU or an NVIDIA GPU. Free for Windows. Version 1.2.0.">
+<meta property="og:description" content="I-Simpa's room-acoustics solvers with a new interface, on the CPU or an NVIDIA GPU. Free for Windows. Version 1.3.0.">
 <meta property="og:url" content="https://burhanuddin98.github.io/I-Simpa_Cherry/">
 <meta property="og:image" content="https://burhanuddin98.github.io/I-Simpa_Cherry/gpu.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "I-Simpa Cherry",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "applicationCategory": "DesignApplication",
   "applicationSubCategory": "Room acoustics simulation",
   "operatingSystem": "Windows 10, Windows 11 (64-bit)",
@@ -152,6 +152,22 @@ h2.label { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; co
 .refuse { font: .82rem/1.6 var(--mono); color: var(--fg-2); }
 .refuse b { color: #fff; background: var(--s1); padding: .05rem .4rem; border-radius: 3px; font-weight: 600; }
 
+/* AI agents: a terminal transcript and three figures */
+.term { margin: 2.2rem 0 1.6rem; background: #0b0405; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7); overflow: hidden; }
+.term .bar { display: flex; gap: .45rem; align-items: center; padding: .65rem .9rem; border-bottom: 1px solid var(--rule); font: .72rem/1 var(--mono); color: var(--fg-3); }
+.term .bar i { width: .62rem; height: .62rem; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.term .bar i:first-child { background: var(--red-hi); }
+.term pre { margin: 0; padding: 1.15rem 1.25rem; overflow-x: auto; font: .8rem/1.6 var(--mono); color: rgba(255, 255, 255, .78); white-space: pre; }
+.term .c { color: #fff; font-weight: 600; }
+.term .c::before { content: "$ "; color: var(--red-hi); }
+.term .d { color: var(--fg-3); }
+.term .hl { color: #fff; background: rgba(168, 21, 29, .55); padding: 0 .25rem; border-radius: 2px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 1.6rem 0 1rem; }
+.stats div { border-top: 2px solid var(--red-hi); padding-top: .9rem; }
+.stats b { display: block; font: 700 2.3rem/1 var(--sans); color: var(--fg); letter-spacing: -.02em; margin-bottom: .45rem; }
+.stats span { font-size: .9rem; }
+@media (max-width: 560px) { .stats { grid-template-columns: minmax(0, 1fr); } .term pre { font-size: .72rem; } }
+
 /* Download */
 .req { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .35rem; }
 .req li::before { content: "—"; color: rgba(255, 255, 255, .5); margin-right: .7rem; }
@@ -207,6 +223,7 @@ h2.label { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; co
       <li><a href="#intro" class="active">Welcome</a></li>
       <li><a href="#one">Overview</a></li>
       <li><a href="#two">Details</a></li>
+      <li><a href="#agents">AI agents</a></li>
       <li><a href="#three">Download</a></li>
       <li><a href="#four">Background</a></li>
     </ul>
@@ -220,7 +237,7 @@ h2.label { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; co
       <h1>I-Simpa Cherry</h1>
       <p>Room-acoustics simulation with a new interface.<br>I-Simpa's solvers, now also on the GPU.<br>Free for Windows.</p>
       <ul class="actions">
-        <li><a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/download/v1.2.0/I-Simpa-Cherry-1.2.0-b32325b-win64-setup.exe" class="button primary">Download 1.2.0 for Windows</a></li>
+        <li><a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/download/v1.3.0/I-Simpa-Cherry-1.3.0-c4a409e-win64-setup.exe" class="button primary">Download 1.3.0 for Windows</a></li>
         <li><a href="#one" class="button">Learn more</a></li>
       </ul>    </div>
   </section>
@@ -322,19 +339,51 @@ h2.label { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; co
     </div>
   </section>
 
+  <section id="agents" class="wrapper style2 fade-up">
+    <div class="inner">
+      <h2>Let an AI agent run the job</h2>
+      <p>Cherry installs <strong>simpa.exe</strong> beside the app: the whole workflow from the command line, with <a href="AGENTS.md">one page written for AI agents</a>. Every step answers in a few lines, so an agent spends its tokens on judgement, not on reading output. The repetitive part of a room study, from the architect's model to the numbers, becomes something you can hand over.</p>
+      <p>We tested it the honest way. A fresh AI agent that had never seen Cherry got only that page, a client's SketchUp model of a classroom and a brief in plain words: carpet, plasterboard walls, acoustic ceiling tiles, wooden desks; does it meet DIN 18041 for teaching, and could a plain plasterboard ceiling save money? It found the materials, placed a teacher and two students, ran both options at report quality and wrote the report.</p>
+      <div class="stats">
+        <div><b>23</b><span>commands, from the SketchUp file to the report</span></div>
+        <div><b>63k</b><span>tokens for the whole job, the agent's own reasoning included</span></div>
+        <div><b>7 min</b><span>with two report-quality simulations on a laptop GPU</span></div>
+      </div>
+      <figure class="term" aria-label="The agent's commands and Cherry's answers, shortened">
+        <div class="bar"><i></i><i></i><i></i>&nbsp; classroom, from the client's SketchUp file</div>
+<pre><span class="c">simpa new client_classroom.stl room.simpa</span>
+room.simpa: 9.00 x 7.00 x 3.00 m, air 179.5 m3, model check ok
+<span class="d">note: unit mm; groups found from the geometry; repaired: 13 objects moved 10 mm off what they rest on</span>
+<span class="c">simpa materials carpet heavy concrete</span>
+ptb_0116      0.02 0.06 0.14 0.37 0.60 0.65   PTB 116: Carpet heavy, on concrete
+<span class="c">simpa set-material room.simpa Floor ptb_0116</span>
+<span class="d">  ... walls, ceiling, desks; a teacher at the front, two students</span>
+<span class="c">simpa simulate room.simpa --particles 2000000 --receiver-radius 0.5</span>
+DIN 18041 T_soll: A1 1.08 s, A2 0.69 s, A3 0.55 s, A4 0.45 s
+R1 (3.00, 3.50, 1.20) STI 0.82
+  T30 at 500 Hz-1 kHz 0.59 s, against T_soll +/-20 %: <span class="hl">A3 within</span>
+<span class="d">  ... the same room with a plain plasterboard ceiling:</span>
+R1 (3.00, 3.50, 1.20) STI 0.69
+  T30 at 500 Hz-1 kHz 1.01 s, against T_soll +/-20 %: <span class="hl">A3 above</span></pre>
+      </figure>
+      <p>Its advice: keep the acoustic tiles. A plain plasterboard ceiling almost doubles the reverberation time (0.59 s to 1.01 s) and drops the speech transmission index at the back desk from 0.75 to 0.64. The agent does the repetitive work; the consultant still reads the result and signs the report. The numbers are simulated with I-Simpa's solvers, not measured.</p>
+      <p class="small">Agent: Claude Sonnet, given only <a href="AGENTS.md">AGENTS.md</a>, the model and the brief. Simulations: SPPS, 2,000,000 particles, on an NVIDIA RTX 2060 laptop GPU. Any agent that can run commands can use it the same way.</p>
+    </div>
+  </section>
+
   <section id="three" class="wrapper style1 fade-up">
     <div class="inner">
       <h2>Download</h2>
-      <p>Version 1.2.0 is out, and it's free. New: bring your own room from SketchUp (STL or OBJ, millimetres or metres, furniture standing on the floor) and run it.</p>
+      <p>Version 1.3.0 is out, and it's free. New: <a href="#agents">let an AI agent run the job</a> from the command line. Since 1.2.0: bring your own room from SketchUp (STL or OBJ, millimetres or metres, furniture standing on the floor) and run it.</p>
       <ul class="req">
         <li>Windows 10 or 11, 64-bit</li>
         <li>Installs for your user account, no administrator rights needed</li>
         <li>Optional: an NVIDIA graphics card for SPPS on the GPU</li>      </ul>
       <ul class="actions">
-        <li><a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/download/v1.2.0/I-Simpa-Cherry-1.2.0-b32325b-win64-setup.exe" class="button primary">Download 1.2.0 for Windows</a></li>
+        <li><a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/download/v1.3.0/I-Simpa-Cherry-1.3.0-c4a409e-win64-setup.exe" class="button primary">Download 1.3.0 for Windows</a></li>
         <li><a href="https://github.com/Burhanuddin98/I-Simpa_Cherry" class="button">Follow on GitHub</a></li>
       </ul>
-      <p class="small">The installer is not code-signed yet, so Windows may show a SmartScreen notice the first time: choose More info, then Run anyway. To begin, open Tutorial 1 from the start screen. <a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/tag/v1.2.0">Release notes, checksum and solver source</a>.</p>
+      <p class="small">The installer is not code-signed yet, so Windows may show a SmartScreen notice the first time: choose More info, then Run anyway. To begin, open Tutorial 1 from the start screen. <a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/tag/v1.3.0">Release notes, checksum and solver source</a>.</p>
     </div>
   </section>
 
@@ -343,7 +392,7 @@ h2.label { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; co
       <h2>Background</h2>
       <p>I-Simpa Cherry is written by <a href="https://www.linkedin.com/in/bisdansk/">Burhan Sakar</a> at Dockyard Acoustics.</p>
       <p>Its solvers come from <a href="https://i-simpa.univ-gustave-eiffel.fr/">I-Simpa</a>, open-source room-acoustics software developed at Université Gustave Eiffel. All credit for them belongs to the I-Simpa team. I-Simpa Cherry is an independent project, not affiliated with or endorsed by the university.</p>
-      <p>The app is free to use. The solvers it runs are separate programs under their own licences, I-Simpa's solvers and the GPU solver under the GPL v3 and TetGen under the AGPL v3, and their complete source is published with each <a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/tag/v1.2.0">release</a>.</p>
+      <p>The app is free to use. The solvers it runs are separate programs under their own licences, I-Simpa's solvers and the GPU solver under the GPL v3 and TetGen under the AGPL v3, and their complete source is published with each <a href="https://github.com/Burhanuddin98/I-Simpa_Cherry/releases/tag/v1.3.0">release</a>.</p>
     </div>
   </section>
 </div>
